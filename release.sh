@@ -10,7 +10,7 @@
 #      Release published by .github/workflows/release.yml is built from that section,
 #      so a missing section would produce an empty Release)
 #   2. updates the version in the documentation snippets and commits it, if needed
-#   3. runs `mvn clean install release:prepare release:perform` with the JDK of .sdkmanrc
+#   3. runs `./mvnw clean install release:prepare release:perform` with the JDK of .sdkmanrc
 #
 # The tag pushed by release:prepare triggers .github/workflows/release.yml, which publishes
 # the GitHub Release. Nothing else to do once this script returns.
@@ -42,7 +42,7 @@ export JDK_JAVA_OPTIONS='--add-opens java.base/java.util=ALL-UNNAMED --add-opens
 # 1. Version to release
 VERSION="${1:-}"
 if [ -z "$VERSION" ]; then
-  VERSION="$(mvn -q help:evaluate -Dexpression=project.version -DforceStdout)"
+  VERSION="$(./mvnw -q help:evaluate -Dexpression=project.version -DforceStdout)"
   VERSION="${VERSION%-SNAPSHOT}"
 fi
 TAG="spring-addons-${VERSION}"
@@ -79,7 +79,7 @@ if [ "$BUMPED" = "1" ]; then
 fi
 
 # 4. Release
-mvn clean install release:prepare release:perform -DreleaseVersion="$VERSION" -Dtag="$TAG"
+./mvnw clean install release:prepare release:perform -DreleaseVersion="$VERSION" -Dtag="$TAG"
 
 echo
 echo "Released ${VERSION}."
