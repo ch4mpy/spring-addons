@@ -58,23 +58,18 @@
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
 		<maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
-		<nexus-staging-maven-plugin.version>1.7.0</nexus-staging-maven-plugin.version>
 
 		<sonar-maven-plugin.version>5.9.0.7382</sonar-maven-plugin.version>
 
 		<spring-boot.version>${project.parent.version}</spring-boot.version>
 
-		<lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
-		<org.mapstruct.version>1.6.3</org.mapstruct.version>
-
 		<integration-tests.hostname>${env.HOSTNAME}</integration-tests.hostname>
 		<integration-tests.scheme>https</integration-tests.scheme>
 
-        <springdoc-openapi.version>3.2.0</springdoc-openapi.version>
-		<springdoc-openapi-maven-plugin.version>1.5</springdoc-openapi-maven-plugin.version>
+        <springdoc-openapi.version>3.2.1</springdoc-openapi.version>
 
 		<wiremock-spring-boot.version>4.4.3</wiremock-spring-boot.version>
-		<openapi-generator-maven-plugin.version>7.27.0</openapi-generator-maven-plugin.version>
+		<openapi-generator-maven-plugin.version>7.28.0</openapi-generator-maven-plugin.version>
 
 		<repackage.classifier />
 		<image.builder>paketobuildpacks/builder:tiny</image.builder>
@@ -173,13 +168,6 @@
 					</executions>
 				</plugin>
 				
-                <!--
-				<plugin>
-					<groupId>org.sonatype.plugins</groupId>
-					<artifactId>nexus-staging-maven-plugin</artifactId>
-					<version>${nexus-staging-maven-plugin.version}</version>
-				</plugin>
-				-->
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-gpg-plugin</artifactId>

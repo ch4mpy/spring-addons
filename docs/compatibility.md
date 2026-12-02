@@ -1,7 +1,7 @@
 ---
 title: Versions and compatibility
 nav_order: 3
-description: "Which spring-addons version to use with which Spring Boot version: 9.x for Boot 4.1, 8.5.x for Boot 3.5, 8.4.x for Boot 3.4, 7.x for Boot 3.3."
+description: "Which spring-addons version to use with which Spring Boot version: 9.x for Boot 4.2, 8.5.x for Boot 3.5, 8.4.x for Boot 3.4, 7.x for Boot 3.3."
 ---
 
 # Versions and compatibility
@@ -11,7 +11,7 @@ Each line of spring-addons targets a line of Spring Boot and is built against it
 
 | spring-addons | Spring Boot | Java | Notes |
 |---|---|---|---|
-| `9.x` | `4.1.x` (`4.0.x` up to `9.1.5`) | 17+ | Current line. `9.4.0` is built against Boot `4.1.1` and Spring Security `7.1.1`, the samples use Spring Cloud `2025.1.3`. |
+| `9.x` | `4.2.x` (`4.1.x` up to `9.7.1`, `4.0.x` up to `9.1.5`) | 17+ | Current line. `9.8.0` is built against Boot `4.2.0` and Spring Security `7.2.0`, the samples use Spring Cloud `2026.0.0`. |
 | `8.5.x` | `3.5.x` | 17+ | Maintenance line on the [`8.5` branch](https://github.com/ch4mpy/spring-addons/tree/8.5): the fixes and improvements of `9.4.x` which are not specific to Boot 4, ported to Boot 3.5. `8.5.0` is built against Boot `3.5.16`, September 2026. |
 | `8.4.x` | `3.4.x` | 17+ | Same content as `8.5.x` on the [`8.4` branch](https://github.com/ch4mpy/spring-addons/tree/8.4). `8.4.0` is built against Boot `3.4.13`, September 2026. |
 | `8.1.x` | `3.4.x` to `3.5.x` | 17+ | Superseded by `8.4.x` / `8.5.x`. Last release `8.1.25`, March 2026, built against Boot `3.5.11`. |

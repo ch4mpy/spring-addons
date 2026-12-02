@@ -23,8 +23,7 @@ import io.swagger.v3.core.converter.ModelConverterContext;
 import io.swagger.v3.oas.models.media.Schema;
 import io.swagger.v3.oas.models.media.StringSchema;
 import lombok.extern.slf4j.Slf4j;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * <p>
@@ -153,13 +152,8 @@ public abstract class AbstractSpringEnumModelConverter implements ModelConverter
     log.debug(
         "No HTTP message converter found for {}, using springdoc ObjectMapper to serialize its constants",
         enumClass.getName());
-    return constants(enumClass).map(e -> {
-      try {
-        return stripQuotes(springDocObjectMapper.writeValueAsString(e));
-      } catch (JsonProcessingException ex) {
-        throw new IllegalStateException(ex);
-      }
-    }).collect(toOrderedSet());
+    return constants(enumClass).map(e -> stripQuotes(springDocObjectMapper.writeValueAsString(e)))
+        .collect(toOrderedSet());
   }
 
   private boolean roundTrips(Set<String> values, Class<Enum<?>> enumClass) {
