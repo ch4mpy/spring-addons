@@ -3,6 +3,17 @@
 ## `9.x`
 For Spring Boot 4
 
+### `9.8.0`
+Spring Boot 4.2 ([#358](https://github.com/ch4mpy/spring-addons/pull/358), [#359](https://github.com/ch4mpy/spring-addons/pull/359)):
+- The libraries are built against Spring Boot `4.2.0` (Spring Framework `7.1.0`, Spring Security `7.2.0`): use them with Boot `4.2.x`, and `9.7.1` with Boot `4.1.x`. The samples use Spring Cloud `2026.0.0`, the release train for Boot 4.2.
+
+#### `spring-addons-starter-openapi`
+- Built against `springdoc-openapi` `3.2.1`, its line for Boot 4.2, which runs on swagger-core 3 and Jackson 3.
+- Breaking change: the constructors of `SpringServletEnumModelConverter` and `SpringReactiveEnumModelConverter` take a Jackson 3 `tools.jackson.databind.ObjectMapper` (springdoc's `ObjectMapperProvider.jsonMapper()`) instead of a Jackson 2 `com.fasterxml.jackson.databind.ObjectMapper`. Only an application building these converters itself is concerned: the auto-configuration passes springdoc's mapper.
+
+#### `spring-addons-starter-rest`
+- The Jetty HTTP/2 client dependencies (optional) follow the Jetty version managed by Spring Boot instead of a version pinned by the starter.
+
 ### `9.7.1`
 Spring AOT (`spring-boot:process-aot`, native images) with REST clients ([#341](https://github.com/ch4mpy/spring-addons/issues/341)):
 
