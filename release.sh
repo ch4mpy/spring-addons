@@ -79,6 +79,11 @@ if [ "$BUMPED" = "1" ]; then
 fi
 
 # 4. Release
+# When a version is given explicitly, stale release.properties / pom.xml.releaseBackup from a
+# previous aborted run would override it; remove them first.
+if [ -n "${1:-}" ]; then
+  ./mvnw release:clean
+fi
 ./mvnw clean install release:prepare release:perform -DreleaseVersion="$VERSION" -Dtag="$TAG"
 
 echo
